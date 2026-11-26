@@ -1,0 +1,67 @@
+name: GTA6SubDub
+options:
+  bundleIdPrefix: com.gta6subdub
+  deploymentTarget:
+    iOS: "18.0"
+  xcodeVersion: "16.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    CODE_SIGNING_ALLOWED: "NO"
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGN_IDENTITY: ""
+    ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+
+targets:
+  GTA6SubDub:
+    type: application
+    platform: iOS
+    sources:
+      - path: GTA6SubDubApp
+      - path: Shared
+    info:
+      path: GTA6SubDubApp/Info.plist
+    entitlements:
+      path: GTA6SubDubApp/GTA6SubDub.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.gta6subdub.app
+        INFOPLIST_FILE: GTA6SubDubApp/Info.plist
+        CODE_SIGN_ENTITLEMENTS: GTA6SubDubApp/GTA6SubDub.entitlements
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+    dependencies:
+      - target: BroadcastUpload
+        embed: true
+      - sdk: AVFoundation.framework
+      - sdk: AVKit.framework
+      - sdk: ReplayKit.framework
+
+  BroadcastUpload:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: BroadcastUpload
+      - path: Shared
+    info:
+      path: BroadcastUpload/Info.plist
+    entitlements:
+      path: BroadcastUpload/BroadcastUpload.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.gta6subdub.app.BroadcastUpload
+        INFOPLIST_FILE: BroadcastUpload/Info.plist
+        CODE_SIGN_ENTITLEMENTS: BroadcastUpload/BroadcastUpload.entitlements
+        APPLICATION_EXTENSION_API_ONLY: "YES"
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+          - "@executable_path/../../Frameworks"
+    dependencies:
+      - sdk: ReplayKit.framework
+      - sdk: Vision.framework
+      - sdk: AVFoundation.framework
